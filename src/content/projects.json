@@ -83,6 +83,18 @@
         "href": "https://fills.kkaszuba.eu/",
         "kind": "site"
       }
+    ],
+    "cover": "/images/layers-fills/layers-full.webp",
+    "gallerySections": [
+      {
+        "label": {
+          "en": "Hero Full",
+          "pl": "Hero Full"
+        },
+        "images": [
+          "/images/layers-fills/layers-full.webp"
+        ]
+      }
     ]
   },
   {
