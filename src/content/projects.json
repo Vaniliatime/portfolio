@@ -458,7 +458,12 @@
           "/images/layers-fills/screenshot-2026-12-11-at-02-46-13-kk-layers-druk-3d-na-zamowienie.webp"
         ]
       }
-    ]
+    ],
+    "coverTall": {
+      "src": "/images/layers-fills/layers-full.webp",
+      "width": 2400,
+      "height": 3770
+    }
   },
   {
     "slug": "passenger-transport",
