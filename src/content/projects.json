@@ -258,8 +258,8 @@
     "cover": "/images/prox-hub/projects.webp",
     "coverTall": {
       "src": "/images/prox-hub/full.webp",
-      "width": 2800,
-      "height": 2202
+      "width": 2400,
+      "height": 1980
     },
     "gallerySections": [
       {
@@ -268,6 +268,7 @@
           "pl": "Pulpit"
         },
         "images": [
+          "/images/prox-hub/the-board.webp",
           "/images/prox-hub/projects.webp",
           "/images/prox-hub/containers.webp",
           "/images/prox-hub/new-project.webp"
@@ -450,9 +451,9 @@
       }
     ],
     "coverTall": {
-      "src": "/images/layers-fills/layers-full.webp",
+      "src": "/images/layers-fills/full.webp",
       "width": 2400,
-      "height": 3770
+      "height": 4985
     }
   },
   {
