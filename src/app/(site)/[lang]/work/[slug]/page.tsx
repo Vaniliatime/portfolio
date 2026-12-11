@@ -87,6 +87,7 @@ export default async function ProjectPage({
                     ? project.gallerySections.map((section) => ({
                         label: t(section.label, lang),
                         images: section.images,
+                        tab: section.tab ? t(section.tab, lang) : undefined,
                       }))
                     : [{ images: galleryOf(project) }]
                 }

@@ -11,7 +11,7 @@ interface GalleryProps {
    * One group per heading. A project with nothing to separate passes a single
    * group with no label, which renders exactly as the old flat strip did.
    */
-  groups: { label?: string; images: string[] }[];
+  groups: { label?: string; images: string[]; tab?: string }[];
   title: string;
   closeLabel: string;
   previousLabel: string;
@@ -31,12 +31,21 @@ export function Gallery({
   const [openAt, setOpenAt] = useState<number | null>(null);
 
   /*
+   * Tabs, when the groups name at least two: a project that is two apps
+   * shows one at a time. A group without a tab belongs to every tab.
+   */
+  const tabs = [...new Set(groups.flatMap((group) => (group.tab ? [group.tab] : [])))];
+  const [tab, setTab] = useState(0);
+  const shown = tabs.length > 1 ? groups.filter((group) => !group.tab || group.tab === tabs[tab]) : groups;
+
+  /*
    * The lightbox works across the whole set rather than within a group: paging
    * that stopped at a heading would be a strange thing to explain, so the
    * groups are a heading over the thumbnails and nothing more. Each thumbnail
-   * carries its position in the flattened list.
+   * carries its position in the flattened list. With tabs, the set is the
+   * open tab's.
    */
-  const images = groups.flatMap((group) => group.images);
+  const images = shown.flatMap((group) => group.images);
 
   /*
    * Fitted, a picture is shown at its own size or smaller, never stretched,
@@ -92,9 +101,43 @@ export function Gallery({
 
   return (
     <>
-      <div className="space-y-10">
-        {groups.map((group, g) => (
-          <section key={group.label ?? g}>
+      {tabs.length > 1 && (
+        <div
+          role="tablist"
+          aria-label={title}
+          className="mb-8 inline-flex flex-wrap gap-1 rounded-full border border-line bg-surface p-1.5 shadow-card"
+        >
+          {tabs.map((name, i) => {
+            const selected = i === tab;
+            return (
+              <button
+                key={name}
+                role="tab"
+                type="button"
+                aria-selected={selected}
+                onClick={() => setTab(i)}
+                className={cn(
+                  "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  selected ? "text-accent-ink" : "text-ink-muted hover:bg-surface-2 hover:text-ink",
+                )}
+              >
+                {selected && (
+                  <motion.span
+                    layoutId="gallery-tab-pill"
+                    className="absolute inset-0 rounded-full bg-accent shadow-lift"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="space-y-10" role={tabs.length > 1 ? "tabpanel" : undefined}>
+        {shown.map((group, g) => (
+          <section key={`${group.tab ?? ""}:${group.label ?? g}`}>
             {group.label && (
               <h3 className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent">
                 {group.label}

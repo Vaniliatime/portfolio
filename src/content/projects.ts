@@ -67,7 +67,16 @@ export interface Project {
    * reader guessing which side of the product they are looking at. Takes over
    * from gallery wherever it exists; galleryOf() flattens either shape.
    */
-  gallerySections?: { label: Localized; images: string[] }[];
+  gallerySections?: {
+    label: Localized;
+    images: string[];
+    /**
+     * The tab the set sits under. Once two sets name different tabs the
+     * gallery shows a switch, for a project that is really two apps (a shop
+     * and its back office); sets without one show under every tab.
+     */
+    tab?: Localized;
+  }[];
   /** Screenshots read better in a landscape grid than a square one. */
   galleryAspect?: "square" | "wide";
 }
