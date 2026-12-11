@@ -37,6 +37,32 @@ export function Gallery({
    * carries its position in the flattened list.
    */
   const images = groups.flatMap((group) => group.images);
+
+  /*
+   * Fitted, a picture is shown at its own size or smaller, never stretched,
+   * and never past the screen. A tall one (a full-page capture) fitted to the
+   * height is a thin strip, so a click opens it at full width to scroll.
+   * Both are kept by source, so paging to another picture starts it fitted.
+   */
+  const [zoomedSrc, setZoomedSrc] = useState<string | null>(null);
+  const [zoomableSrc, setZoomableSrc] = useState<string | null>(null);
+  const current = openAt === null ? null : images[openAt];
+  const zoomed = current !== null && zoomedSrc === current;
+  const canZoom = current !== null && zoomableSrc === current;
+
+  /* Worth it only when the picture would grow by a quarter or more at full width. */
+  const heightBound = (img: HTMLImageElement) => {
+    const box = img.parentElement;
+    if (!box) return false;
+    const style = getComputedStyle(box);
+    const room = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    return img.clientWidth * 1.25 < Math.min(img.naturalWidth, room);
+  };
+  /* Measured on load and again on hover: a picture from the cache can load before its layout settles. */
+  const measure = (img: HTMLImageElement, src: string) => {
+    if (heightBound(img)) setZoomableSrc(src);
+  };
+
   let cursor = -1;
 
   const step = useCallback(
@@ -45,7 +71,10 @@ export function Gallery({
   );
 
   useEffect(() => {
-    if (openAt === null) return;
+    if (openAt === null) {
+      setZoomedSrc(null);
+      return;
+    }
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenAt(null);
@@ -123,13 +152,13 @@ export function Gallery({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpenAt(null)}
-            className="fixed inset-0 z-[100] grid place-items-center bg-black/85 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] grid place-items-center bg-black/85 backdrop-blur-sm"
           >
             <button
               type="button"
               aria-label={closeLabel}
               onClick={() => setOpenAt(null)}
-              className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+              className="absolute right-5 top-5 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
             >
               <X className="h-5 w-5" />
             </button>
@@ -143,7 +172,7 @@ export function Gallery({
                     e.stopPropagation();
                     step(-1);
                   }}
-                  className="absolute left-3 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:left-8"
+                  className="absolute left-3 top-1/2 z-10 grid -translate-y-1/2 h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:left-8"
                 >
                   <ChevronLeft className="h-6 w-6" />
                 </button>
@@ -154,7 +183,7 @@ export function Gallery({
                     e.stopPropagation();
                     step(1);
                   }}
-                  className="absolute right-3 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-8"
+                  className="absolute right-3 top-1/2 z-10 grid -translate-y-1/2 h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-8"
                 >
                   <ChevronRight className="h-6 w-6" />
                 </button>
@@ -166,15 +195,30 @@ export function Gallery({
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative h-[78vh] w-full max-w-5xl"
+              className={cn(
+                "flex w-full items-start justify-center px-4 md:px-24",
+                /* Zoomed, this is the scrolling layer; a click beside the picture still closes. */
+                zoomed ? "absolute inset-0 overflow-y-auto py-20" : "pointer-events-none",
+              )}
             >
               <Image
                 src={images[openAt]}
                 alt={`${title} · ${openAt + 1}`}
-                fill
-                sizes="90vw"
-                className="object-contain"
+                width={0}
+                height={0}
+                sizes="100vw"
+                onLoad={(e) => measure(e.currentTarget, images[openAt])}
+                onMouseEnter={(e) => measure(e.currentTarget, images[openAt])}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (zoomed) setZoomedSrc(null);
+                  else if (heightBound(e.currentTarget)) setZoomedSrc(images[openAt]);
+                }}
+                className={cn(
+                  "pointer-events-auto h-auto w-auto max-w-full rounded-lg shadow-2xl",
+                  zoomed ? "cursor-zoom-out" : "max-h-[calc(100dvh-8rem)] object-contain",
+                  !zoomed && canZoom && "cursor-zoom-in",
+                )}
               />
             </motion.div>
           </motion.div>
