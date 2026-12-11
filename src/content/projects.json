@@ -258,8 +258,8 @@
     "cover": "/images/prox-hub/projects.webp",
     "coverTall": {
       "src": "/images/prox-hub/full.webp",
-      "width": 1400,
-      "height": 4192
+      "width": 2800,
+      "height": 2202
     },
     "gallerySections": [
       {
@@ -293,8 +293,7 @@
         },
         "images": [
           "/images/prox-hub/databases.webp",
-          "/images/prox-hub/database.webp",
-          "/images/prox-hub/console.webp"
+          "/images/prox-hub/database.webp"
         ]
       },
       {
@@ -303,33 +302,9 @@
           "pl": "Maszyna"
         },
         "images": [
-          "/images/prox-hub/server.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "Hosts",
-          "pl": "Hosty"
-        },
-        "images": [
-          "/images/prox-hub/hosts.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "Jobs",
-          "pl": "Jobs"
-        },
-        "images": [
-          "/images/prox-hub/jobs.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "console",
-          "pl": "console"
-        },
-        "images": [
+          "/images/prox-hub/server.webp",
+          "/images/prox-hub/hosts.webp",
+          "/images/prox-hub/jobs.webp",
           "/images/prox-hub/consolex.webp"
         ]
       }
