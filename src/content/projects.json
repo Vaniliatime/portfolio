@@ -402,20 +402,11 @@
     "gallerySections": [
       {
         "label": {
-          "en": "Hero Full",
-          "pl": "Hero Full"
-        },
-        "images": [
-          "/images/layers-fills/layers-full.webp"
-        ]
-      },
-      {
-        "label": {
           "en": "Site",
           "pl": "Site"
         },
         "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-42-52-kk-layers-druk-3d-na-zamowienie.webp"
+          "/images/layers-fills/hero.webp"
         ]
       },
       {
@@ -424,7 +415,7 @@
           "pl": "Models"
         },
         "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-43-15-kk-layers-druk-3d-na-zamowienie.webp"
+          "/images/layers-fills/models.webp"
         ]
       },
       {
@@ -433,8 +424,8 @@
           "pl": "Workshop"
         },
         "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-43-59-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-43-49-kk-layers-druk-3d-na-zamowienie.webp"
+          "/images/layers-fills/workshop1.webp",
+          "/images/layers-fills/workshop2.webp"
         ]
       },
       {
@@ -443,10 +434,9 @@
           "pl": "Quote"
         },
         "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-45-57-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-45-27-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-45-13-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-44-09-kk-layers-druk-3d-na-zamowienie.webp"
+          "/images/layers-fills/quote1.webp",
+          "/images/layers-fills/quote2.webp",
+          "/images/layers-fills/quote3.webp"
         ]
       },
       {
@@ -455,7 +445,7 @@
           "pl": "Darkmode"
         },
         "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-46-13-kk-layers-druk-3d-na-zamowienie.webp"
+          "/images/layers-fills/darkmode.webp"
         ]
       }
     ],
