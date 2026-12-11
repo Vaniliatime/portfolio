@@ -1,152 +1,5 @@
 [
   {
-    "slug": "layers-fills",
-    "title": "Layers & Fills",
-    "year": "2026",
-    "category": "app",
-    "status": "live",
-    "tagline": {
-      "en": "Custom 3D printing: a storefront for customers and a workshop panel for the printer owner.",
-      "pl": "Druk 3D na zamówienie: strona dla klientów i panel pracowni dla właściciela drukarki."
-    },
-    "summary": {
-      "en": "I built two connected sides of a 3D printing service. In Layers, customers choose a ready-made model, upload their own file or commission a design from an idea, photo or sketch. They configure the print, inspect it in an animated 3D preview and get an estimated price before sending an enquiry. Fills handles the work behind it: materials, production costs, quotes, orders and the print queue.",
-      "pl": "Zbudowałem dwie połączone części usługi druku 3D. W Layers klient wybiera gotowy model, wgrywa własny plik albo zleca przygotowanie projektu na podstawie pomysłu, zdjęcia czy szkicu. Konfiguruje wydruk, ogląda go na animowanym podglądzie 3D i poznaje orientacyjną cenę przed wysłaniem zapytania. Fills obsługuje pracę po stronie właściciela drukarki: materiały, koszty produkcji, wyceny, zamówienia i kolejkę wydruków."
-    },
-    "role": {
-      "en": "Solo: design, front end, back end, 3D preview, printer integrations and hosting.",
-      "pl": "Solo: projekt, front end, back end, podgląd 3D, integracje z drukarką i hosting."
-    },
-    "highlights": {
-      "en": [
-        "Three ways to order: choose a model from the catalogue, send an STL or 3MF file, or describe a custom part that I design and print to order.",
-        "The calculator reads the uploaded model and updates the estimate for the material, quantity, scale and selected print plates. It distinguishes estimates from sliced print data; the final quote comes after review.",
-        "Customers choose filament colours and materials, including stock from the workshop shelf, and the build plate finish that gives the bottom of the print its texture. The animated 3D preview shows the selected appearance, supports rotation and zoom, and lets them inspect individual plates in a 3MF project.",
-        "Ready-made products have their own configuration, including colours for individual parts. The site also shows completed work and explains the available materials and printing process.",
-        "Fills keeps track of spools on the shelf and in the AMS. The print queue allocates filament in order and calculates what needs buying without counting the same spool twice.",
-        "The seller's quote includes filament, electricity, machine wear, design time and a reserve for failed prints. The customer receives a quote link, can accept it online and save a printable copy as PDF.",
-        "Orders move from quote to acceptance, printing, completion, dispatch or collection, and payment. Accepted work enters the print queue, with customer notifications at the relevant stages.",
-        "Bambu Lab integration reads printer and AMS data and print history. Confirmed prints update filament stock, while Home Assistant energy measurements help base future quotes on actual electricity use."
-      ],
-      "pl": [
-        "Trzy drogi do zamówienia: wybór modelu z katalogu, przesłanie własnego pliku STL lub 3MF albo opis elementu, który projektuję i drukuję na indywidualne zamówienie.",
-        "Kalkulator odczytuje wgrany model i przelicza orientacyjną cenę po zmianie materiału, liczby sztuk, skali i wybranych płyt projektu. Odróżnia szacunki od danych po cięciu w slicerze; ostateczna wycena powstaje po sprawdzeniu zlecenia.",
-        "Klient wybiera kolory i materiały, w tym filamenty dostępne na półce, oraz płytę roboczą nadającą fakturę spodowi wydruku. Animowany podgląd 3D pokazuje wybrany wygląd, pozwala obracać i przybliżać model oraz oglądać poszczególne płyty projektu 3MF.",
-        "Gotowe produkty mają własną konfigurację, w tym kolory poszczególnych części. Strona pokazuje też wykonane realizacje oraz wyjaśnia różnice między materiałami i przebieg druku.",
-        "Fills pilnuje szpul na półce i w AMS. Kolejka przydziela filament kolejnym wydrukom i wylicza listę zakupów, bez liczenia tej samej szpuli kilka razy.",
-        "Wycena sprzedawcy uwzględnia filament, prąd, zużycie drukarki, czas projektowania i zapas na nieudane wydruki. Klient dostaje link do oferty, może zaakceptować ją online i zapisać wersję do druku jako PDF.",
-        "Zamówienia przechodzą od wyceny przez akceptację, druk i gotowy produkt po wysyłkę lub odbiór oraz rozliczenie. Zaakceptowane zlecenie trafia do kolejki, a klient może otrzymywać powiadomienia o kolejnych etapach.",
-        "Integracja z Bambu Lab odczytuje stan drukarki, AMS i historię druku. Potwierdzone wydruki aktualizują zapas filamentu, a pomiary energii z Home Assistanta pomagają opierać kolejne wyceny na rzeczywistym zużyciu prądu."
-      ]
-    },
-    "technical": {
-      "en": [
-        "Two React interfaces share a TypeScript codebase and a Hono API: Layers exposes the customer workflow, while Fills keeps workshop management behind authentication. SQLite stores the application data.",
-        "Three.js renders STL and 3MF models with per-part colours, filament finishes and build plate textures. The viewer supports plate selection and scale changes, and pauses rendering when a preview is inactive.",
-        "For the workshop library, a browser worker parses local 3MF files and sends metadata and thumbnails. Large source files can stay on the owner's computer instead of being uploaded just to update the inventory.",
-        "The pricing code uses sliced time and weight where available, otherwise geometry-based estimates. Production costs and the one-off cost of design and slicer preparation are calculated separately.",
-        "Filament allocation checks material families and compares colours with CIEDE2000. It consumes available stock across the queue so that separate projects cannot each reserve the same grams.",
-        "A local fills-slice protocol handler runs Bambu Studio on the owner's computer and sends the result back to Fills. A file hash ties the calculated time and weight to the source version.",
-        "Bambu cloud and MQTT provide read-only printer data. Home Assistant supplies energy readings for print time windows; a saved customer quote is kept as a snapshot so later pricing changes do not rewrite an offer already sent."
-      ],
-      "pl": [
-        "Dwa interfejsy React współdzielą kod TypeScript i API Hono: Layers udostępnia ścieżkę klienta, a Fills trzyma zarządzanie pracownią za logowaniem. Dane aplikacji zapisuje SQLite.",
-        "Three.js renderuje modele STL i 3MF z kolorami części, wykończeniem filamentów i teksturami płyt roboczych. Podgląd obsługuje wybór płyty i zmianę skali oraz wstrzymuje renderowanie, gdy jest nieaktywny.",
-        "W bibliotece pracowni worker przeglądarki parsuje lokalne pliki 3MF i przesyła metadane oraz miniatury. Duże pliki źródłowe mogą zostać na komputerze właściciela, bez wgrywania ich tylko po to, żeby odświeżyć bibliotekę.",
-        "Wycena korzysta z czasu i wagi ze slicera, jeśli są dostępne, a w pozostałych przypadkach z szacunków opartych na geometrii. Koszty produkcji są liczone osobno od jednorazowej pracy nad projektem i przygotowaniem cięcia.",
-        "Przydział filamentu sprawdza rodzinę materiału i porównuje kolory metodą CIEDE2000. Rezerwuje dostępny zapas w kolejności wydruków, żeby różne projekty nie korzystały na papierze z tych samych gramów.",
-        "Lokalny protokół fills-slice uruchamia Bambu Studio na komputerze właściciela i odsyła wynik do Fills. Hash pliku wiąże obliczony czas i wagę z konkretną wersją modelu.",
-        "Chmura Bambu i MQTT dostarczają dane drukarki w trybie tylko do odczytu. Home Assistant udostępnia pomiary energii z czasu wydruku, a wysłana wycena jest zachowywana jako niezmienna kopia, więc późniejsze zmiany stawek nie zmieniają oferty klienta."
-      ]
-    },
-    "tech": [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Three.js",
-      "Hono",
-      "SQLite",
-      "Web Workers",
-      "MQTT",
-      "Bambu Studio",
-      "Home Assistant"
-    ],
-    "links": [
-      {
-        "label": "layers.kkaszuba.eu",
-        "href": "https://layers.kkaszuba.eu/",
-        "kind": "site"
-      },
-      {
-        "label": "fills.kkaszuba.eu",
-        "href": "https://fills.kkaszuba.eu/",
-        "kind": "site"
-      }
-    ],
-    "cover": "/images/layers-fills/layers-full.webp",
-    "gallerySections": [
-      {
-        "label": {
-          "en": "Hero Full",
-          "pl": "Hero Full"
-        },
-        "images": [
-          "/images/layers-fills/layers-full.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "Site",
-          "pl": "Site"
-        },
-        "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-42-52-kk-layers-druk-3d-na-zamowienie.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "Models",
-          "pl": "Models"
-        },
-        "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-43-15-kk-layers-druk-3d-na-zamowienie.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "Workshop",
-          "pl": "Workshop"
-        },
-        "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-43-59-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-43-49-kk-layers-druk-3d-na-zamowienie.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "Quote",
-          "pl": "Quote"
-        },
-        "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-45-57-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-45-27-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-45-13-kk-layers-druk-3d-na-zamowienie.webp",
-          "/images/layers-fills/screenshot-2026-12-11-at-02-44-09-kk-layers-druk-3d-na-zamowienie.webp"
-        ]
-      },
-      {
-        "label": {
-          "en": "Darkmode",
-          "pl": "Darkmode"
-        },
-        "images": [
-          "/images/layers-fills/screenshot-2026-12-11-at-02-46-13-kk-layers-druk-3d-na-zamowienie.webp"
-        ]
-      }
-    ]
-  },
-  {
     "slug": "amtracker",
     "title": "AM Tracker",
     "year": "2026",
@@ -459,6 +312,153 @@
       }
     ],
     "galleryAspect": "wide"
+  },
+  {
+    "slug": "layers-fills",
+    "title": "Layers & Fills",
+    "year": "2026",
+    "category": "app",
+    "status": "live",
+    "tagline": {
+      "en": "Custom 3D printing: a storefront for customers and a workshop panel for the printer owner.",
+      "pl": "Druk 3D na zamówienie: strona dla klientów i panel pracowni dla właściciela drukarki."
+    },
+    "summary": {
+      "en": "I built two connected sides of a 3D printing service. In Layers, customers choose a ready-made model, upload their own file or commission a design from an idea, photo or sketch. They configure the print, inspect it in an animated 3D preview and get an estimated price before sending an enquiry. Fills handles the work behind it: materials, production costs, quotes, orders and the print queue.",
+      "pl": "Zbudowałem dwie połączone części usługi druku 3D. W Layers klient wybiera gotowy model, wgrywa własny plik albo zleca przygotowanie projektu na podstawie pomysłu, zdjęcia czy szkicu. Konfiguruje wydruk, ogląda go na animowanym podglądzie 3D i poznaje orientacyjną cenę przed wysłaniem zapytania. Fills obsługuje pracę po stronie właściciela drukarki: materiały, koszty produkcji, wyceny, zamówienia i kolejkę wydruków."
+    },
+    "role": {
+      "en": "Solo: design, front end, back end, 3D preview, printer integrations and hosting.",
+      "pl": "Solo: projekt, front end, back end, podgląd 3D, integracje z drukarką i hosting."
+    },
+    "highlights": {
+      "en": [
+        "Three ways to order: choose a model from the catalogue, send an STL or 3MF file, or describe a custom part that I design and print to order.",
+        "The calculator reads the uploaded model and updates the estimate for the material, quantity, scale and selected print plates. It distinguishes estimates from sliced print data; the final quote comes after review.",
+        "Customers choose filament colours and materials, including stock from the workshop shelf, and the build plate finish that gives the bottom of the print its texture. The animated 3D preview shows the selected appearance, supports rotation and zoom, and lets them inspect individual plates in a 3MF project.",
+        "Ready-made products have their own configuration, including colours for individual parts. The site also shows completed work and explains the available materials and printing process.",
+        "Fills keeps track of spools on the shelf and in the AMS. The print queue allocates filament in order and calculates what needs buying without counting the same spool twice.",
+        "The seller's quote includes filament, electricity, machine wear, design time and a reserve for failed prints. The customer receives a quote link, can accept it online and save a printable copy as PDF.",
+        "Orders move from quote to acceptance, printing, completion, dispatch or collection, and payment. Accepted work enters the print queue, with customer notifications at the relevant stages.",
+        "Bambu Lab integration reads printer and AMS data and print history. Confirmed prints update filament stock, while Home Assistant energy measurements help base future quotes on actual electricity use."
+      ],
+      "pl": [
+        "Trzy drogi do zamówienia: wybór modelu z katalogu, przesłanie własnego pliku STL lub 3MF albo opis elementu, który projektuję i drukuję na indywidualne zamówienie.",
+        "Kalkulator odczytuje wgrany model i przelicza orientacyjną cenę po zmianie materiału, liczby sztuk, skali i wybranych płyt projektu. Odróżnia szacunki od danych po cięciu w slicerze; ostateczna wycena powstaje po sprawdzeniu zlecenia.",
+        "Klient wybiera kolory i materiały, w tym filamenty dostępne na półce, oraz płytę roboczą nadającą fakturę spodowi wydruku. Animowany podgląd 3D pokazuje wybrany wygląd, pozwala obracać i przybliżać model oraz oglądać poszczególne płyty projektu 3MF.",
+        "Gotowe produkty mają własną konfigurację, w tym kolory poszczególnych części. Strona pokazuje też wykonane realizacje oraz wyjaśnia różnice między materiałami i przebieg druku.",
+        "Fills pilnuje szpul na półce i w AMS. Kolejka przydziela filament kolejnym wydrukom i wylicza listę zakupów, bez liczenia tej samej szpuli kilka razy.",
+        "Wycena sprzedawcy uwzględnia filament, prąd, zużycie drukarki, czas projektowania i zapas na nieudane wydruki. Klient dostaje link do oferty, może zaakceptować ją online i zapisać wersję do druku jako PDF.",
+        "Zamówienia przechodzą od wyceny przez akceptację, druk i gotowy produkt po wysyłkę lub odbiór oraz rozliczenie. Zaakceptowane zlecenie trafia do kolejki, a klient może otrzymywać powiadomienia o kolejnych etapach.",
+        "Integracja z Bambu Lab odczytuje stan drukarki, AMS i historię druku. Potwierdzone wydruki aktualizują zapas filamentu, a pomiary energii z Home Assistanta pomagają opierać kolejne wyceny na rzeczywistym zużyciu prądu."
+      ]
+    },
+    "technical": {
+      "en": [
+        "Two React interfaces share a TypeScript codebase and a Hono API: Layers exposes the customer workflow, while Fills keeps workshop management behind authentication. SQLite stores the application data.",
+        "Three.js renders STL and 3MF models with per-part colours, filament finishes and build plate textures. The viewer supports plate selection and scale changes, and pauses rendering when a preview is inactive.",
+        "For the workshop library, a browser worker parses local 3MF files and sends metadata and thumbnails. Large source files can stay on the owner's computer instead of being uploaded just to update the inventory.",
+        "The pricing code uses sliced time and weight where available, otherwise geometry-based estimates. Production costs and the one-off cost of design and slicer preparation are calculated separately.",
+        "Filament allocation checks material families and compares colours with CIEDE2000. It consumes available stock across the queue so that separate projects cannot each reserve the same grams.",
+        "A local fills-slice protocol handler runs Bambu Studio on the owner's computer and sends the result back to Fills. A file hash ties the calculated time and weight to the source version.",
+        "Bambu cloud and MQTT provide read-only printer data. Home Assistant supplies energy readings for print time windows; a saved customer quote is kept as a snapshot so later pricing changes do not rewrite an offer already sent."
+      ],
+      "pl": [
+        "Dwa interfejsy React współdzielą kod TypeScript i API Hono: Layers udostępnia ścieżkę klienta, a Fills trzyma zarządzanie pracownią za logowaniem. Dane aplikacji zapisuje SQLite.",
+        "Three.js renderuje modele STL i 3MF z kolorami części, wykończeniem filamentów i teksturami płyt roboczych. Podgląd obsługuje wybór płyty i zmianę skali oraz wstrzymuje renderowanie, gdy jest nieaktywny.",
+        "W bibliotece pracowni worker przeglądarki parsuje lokalne pliki 3MF i przesyła metadane oraz miniatury. Duże pliki źródłowe mogą zostać na komputerze właściciela, bez wgrywania ich tylko po to, żeby odświeżyć bibliotekę.",
+        "Wycena korzysta z czasu i wagi ze slicera, jeśli są dostępne, a w pozostałych przypadkach z szacunków opartych na geometrii. Koszty produkcji są liczone osobno od jednorazowej pracy nad projektem i przygotowaniem cięcia.",
+        "Przydział filamentu sprawdza rodzinę materiału i porównuje kolory metodą CIEDE2000. Rezerwuje dostępny zapas w kolejności wydruków, żeby różne projekty nie korzystały na papierze z tych samych gramów.",
+        "Lokalny protokół fills-slice uruchamia Bambu Studio na komputerze właściciela i odsyła wynik do Fills. Hash pliku wiąże obliczony czas i wagę z konkretną wersją modelu.",
+        "Chmura Bambu i MQTT dostarczają dane drukarki w trybie tylko do odczytu. Home Assistant udostępnia pomiary energii z czasu wydruku, a wysłana wycena jest zachowywana jako niezmienna kopia, więc późniejsze zmiany stawek nie zmieniają oferty klienta."
+      ]
+    },
+    "tech": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Three.js",
+      "Hono",
+      "SQLite",
+      "Web Workers",
+      "MQTT",
+      "Bambu Studio",
+      "Home Assistant"
+    ],
+    "links": [
+      {
+        "label": "layers.kkaszuba.eu",
+        "href": "https://layers.kkaszuba.eu/",
+        "kind": "site"
+      },
+      {
+        "label": "fills.kkaszuba.eu",
+        "href": "https://fills.kkaszuba.eu/",
+        "kind": "site"
+      }
+    ],
+    "cover": "/images/layers-fills/layers-full.webp",
+    "gallerySections": [
+      {
+        "label": {
+          "en": "Hero Full",
+          "pl": "Hero Full"
+        },
+        "images": [
+          "/images/layers-fills/layers-full.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Site",
+          "pl": "Site"
+        },
+        "images": [
+          "/images/layers-fills/screenshot-2026-12-11-at-02-42-52-kk-layers-druk-3d-na-zamowienie.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Models",
+          "pl": "Models"
+        },
+        "images": [
+          "/images/layers-fills/screenshot-2026-12-11-at-02-43-15-kk-layers-druk-3d-na-zamowienie.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Workshop",
+          "pl": "Workshop"
+        },
+        "images": [
+          "/images/layers-fills/screenshot-2026-12-11-at-02-43-59-kk-layers-druk-3d-na-zamowienie.webp",
+          "/images/layers-fills/screenshot-2026-12-11-at-02-43-49-kk-layers-druk-3d-na-zamowienie.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Quote",
+          "pl": "Quote"
+        },
+        "images": [
+          "/images/layers-fills/screenshot-2026-12-11-at-02-45-57-kk-layers-druk-3d-na-zamowienie.webp",
+          "/images/layers-fills/screenshot-2026-12-11-at-02-45-27-kk-layers-druk-3d-na-zamowienie.webp",
+          "/images/layers-fills/screenshot-2026-12-11-at-02-45-13-kk-layers-druk-3d-na-zamowienie.webp",
+          "/images/layers-fills/screenshot-2026-12-11-at-02-44-09-kk-layers-druk-3d-na-zamowienie.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Darkmode",
+          "pl": "Darkmode"
+        },
+        "images": [
+          "/images/layers-fills/screenshot-2026-12-11-at-02-46-13-kk-layers-druk-3d-na-zamowienie.webp"
+        ]
+      }
+    ]
   },
   {
     "slug": "passenger-transport",
