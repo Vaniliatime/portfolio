@@ -387,39 +387,6 @@
           }
         }
       ]
-    },
-    {
-      "org": "Interactive Wedding Invitation",
-      "location": {
-        "en": "Own product",
-        "pl": "Produkt własny"
-      },
-      "period": "2026 to present",
-      "icon": "event",
-      "projectSlug": "wedding-invitations",
-      "roles": [
-        {
-          "title": {
-            "en": "Product and build",
-            "pl": "Produkt i wykonanie"
-          },
-          "period": "2026 to present",
-          "points": {
-            "en": [
-              "Started as the invitation for my own wedding, built to find out whether the idea holds up.",
-              "Animated one-page invitation with scroll-driven scenes, a countdown and a custom mini game.",
-              "RSVP form writing to SQLite, with email notifications and guest photo uploads resized server-side.",
-              "Built for one wedding, and the groundwork for offering it as a service later."
-            ],
-            "pl": [
-              "Zaczęło się jako zaproszenie na mój własny ślub, zbudowane po to, żeby sprawdzić, czy pomysł się broni.",
-              "Animowane zaproszenie one-page ze scenami sterowanymi scrollem, odliczaniem i autorską mini grą.",
-              "Formularz RSVP zapisujący do SQLite, z powiadomieniami e-mail i zdjęciami gości skalowanymi po stronie serwera.",
-              "Zrobione na jedno wesele i przy okazji podstawa, żeby oferować to później jako usługę."
-            ]
-          }
-        }
-      ]
     }
   ],
   "education": [
