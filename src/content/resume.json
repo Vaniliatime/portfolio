@@ -389,39 +389,6 @@
       ]
     },
     {
-      "org": "Secret Santa",
-      "location": {
-        "en": "Own product",
-        "pl": "Produkt własny"
-      },
-      "period": "2026 to present",
-      "icon": "gift",
-      "projectSlug": "secret-santa",
-      "roles": [
-        {
-          "title": {
-            "en": "Solo build",
-            "pl": "Wykonanie solo"
-          },
-          "period": "2026 to present",
-          "points": {
-            "en": [
-              "Gift-exchange draws where the result exists in one place only: the participant's own signed link.",
-              "Flask and SQLAlchemy behind a REST API, with a front end carrying no dependencies and no build step.",
-              "Took a threat model as part of the design: forged links, guessable identifiers, account enumeration by response time.",
-              "81 tests, the heaviest of them on the draw itself and on what the API must never reveal."
-            ],
-            "pl": [
-              "Losowanie par, w którym wynik istnieje w jednym miejscu: pod własnym podpisanym linkiem uczestnika.",
-              "Flask i SQLAlchemy za REST API, front bez zależności i bez kroku budowania.",
-              "Model zagrożeń jako część projektu: podrobione linki, zgadywanie identyfikatorów, enumeracja kont po czasie odpowiedzi.",
-              "81 testów, najgęściej wokół samego losowania i tego, czego API ujawnić nie może."
-            ]
-          }
-        }
-      ]
-    },
-    {
       "org": "Interactive Wedding Invitation",
       "location": {
         "en": "Own product",
