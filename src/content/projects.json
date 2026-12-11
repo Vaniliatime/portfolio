@@ -305,7 +305,9 @@
           "/images/prox-hub/server.webp",
           "/images/prox-hub/hosts.webp",
           "/images/prox-hub/jobs.webp",
-          "/images/prox-hub/consolex.webp"
+          "/images/prox-hub/backups.webp",
+          "/images/prox-hub/consolex.webp",
+          "/images/prox-hub/nas.webp"
         ]
       }
     ],
