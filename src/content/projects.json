@@ -1344,6 +1344,7 @@
     "year": "2025",
     "category": "site",
     "status": "archived",
+    "inHero": false,
     "tagline": {
       "en": "The portfolio this site replaced, left online so the two can be put side by side.",
       "pl": "Portfolio, które ta strona zastąpiła, zostawione online, żeby dało się je zestawić obok siebie."
