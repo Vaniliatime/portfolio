@@ -1055,6 +1055,7 @@
     "year": "2026",
     "category": "app",
     "status": "live",
+    "featured": true,
     "tagline": {
       "en": "An invitation that is also the event's website, its RSVP system and its guest list.",
       "pl": "Zaproszenie, które jest zarazem stroną wydarzenia, systemem potwierdzeń i listą gości."
