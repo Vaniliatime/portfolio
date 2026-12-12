@@ -35,6 +35,11 @@ export interface Project {
   status: ProjectStatus;
   /** Featured projects lead the home page. */
   featured?: boolean;
+  /**
+   * In the hero carousel or not, set from the admin panel. Left out, the rule
+   * below decides (apps and sites); a cover is needed either way.
+   */
+  inHero?: boolean;
   tagline: Localized;
   summary: Localized;
   role: Localized;
@@ -177,7 +182,7 @@ export const leadSlug = "amtracker";
  */
 const showcaseCategories: Category[] = ["app", "site"];
 
-const inShowcase = (p: Project) => Boolean(p.cover) && showcaseCategories.includes(p.category);
+const inShowcase = (p: Project) => Boolean(p.cover) && (p.inHero ?? showcaseCategories.includes(p.category));
 
 export const showcaseProjects = [
   ...projects.filter((p) => p.slug === leadSlug && inShowcase(p)),
