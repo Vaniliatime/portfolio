@@ -320,6 +320,7 @@
     "year": "2026",
     "category": "app",
     "status": "live",
+    "featured": true,
     "tagline": {
       "en": "Custom 3D printing: a storefront for customers and a workshop panel for the printer owner.",
       "pl": "Druk 3D na zamówienie: strona dla klientów i panel pracowni dla właściciela drukarki."
