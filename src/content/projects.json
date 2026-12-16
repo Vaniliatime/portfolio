@@ -938,6 +938,93 @@
     ]
   },
   {
+    "slug": "sql-trainie",
+    "title": "SQL Trainie",
+    "year": "2026",
+    "category": "app",
+    "status": "live",
+    "tagline": {
+      "en": "A SQL trainer where the answer is a query, and the query actually runs.",
+      "pl": "Trener SQL, w którym odpowiedzią jest zapytanie, a zapytanie naprawdę się wykonuje."
+    },
+    "summary": {
+      "en": "I work in Oracle every day, and for a long time that mostly meant adapting other people's scripts rather than writing my own. Quizzes with four options do not fix that, because recognising the right query is not the same as writing it. So here every answer is a query: it runs on a real database engine against generated data, and its result is compared with the result of a reference query. Any correct solution passes, not only the one in the key. It started as a tool for me and is being built as a product for others, so accounts, privacy and security were there from the first commit.",
+      "pl": "Na co dzień pracuję w Oracle i długo oznaczało to głównie przerabianie cudzych skryptów, a nie pisanie własnych. Quizy z czterema odpowiedziami tego nie naprawiają, bo rozpoznanie dobrego zapytania to nie to samo, co jego napisanie. Dlatego tutaj każda odpowiedź jest zapytaniem: wykonuje się na prawdziwym silniku bazy, na wygenerowanych danych, a jego wynik jest porównywany z wynikiem zapytania wzorcowego. Przechodzi każde poprawne rozwiązanie, nie tylko to z klucza. Zaczęło się jako narzędzie dla mnie, a powstaje jako produkt dla innych, więc konta, prywatność i bezpieczeństwo były od pierwszego commita."
+    },
+    "role": {
+      "en": "Solo: design, lessons and task bank, web, mobile, API, database server.",
+      "pl": "Solo: projekt, lekcje i bank zadań, web, mobile, API, serwer bazy."
+    },
+    "highlights": {
+      "en": [
+        "Graded by result, not by text: columns are matched by name, so an extra column or a different order is fine, numbers are compared with a tolerance and NULL is not an empty string. A wrong answer shows the missing and the extra rows.",
+        "Three dialects behind one switch: PostgreSQL, SQLite and Oracle. The schema browser and the DDL show the types of the engine you picked, so a column is VARCHAR2(100) in Oracle and varchar(100) in Postgres.",
+        "16 lessons, from SELECT to window functions, recursive queries and classic Oracle with ROWNUM and CONNECT BY. Each is short theory with examples you can run and edit, then exercises: fill the gap, assemble the query from blocks, click the mistake, guess how many rows come back.",
+        "An exercise you got wrong comes back at the end of the lesson, and every query you assemble or complete runs and shows its result.",
+        "55 tasks on a service desk dataset: tickets, SLAs, support groups, escalations, an agent hierarchy. Most can be solved more than one way, and every way that returns the right rows counts.",
+        "UPDATE, DELETE and INSERT are practised for real: the statement runs inside a transaction, the table is compared with the state the reference leaves behind, and then everything is rolled back. Foreign key errors are the real ORA-02292.",
+        "A game on top of it: you are the on-call engineer and the enemies are incidents. A correct query deals damage, a wrong result costs you health, and the SQL constructs you have learned are skills, so a LEFT JOIN or a window function in the right place hits harder.",
+        "A theory section for job interviews: 31 cards you answer out loud before revealing a thirty second answer, what the interviewer wants to hear and the usual trap, plus a 30 question quiz. The weak ones come back first.",
+        "Polish and English for every lesson, task and message, with the dataset itself in two languages: the same numbers and dates, the ticket titles in yours.",
+        "A web app and a native mobile app on one account, with progress kept in sync. A save that fails waits in a queue and goes out when the connection returns."
+      ],
+      "pl": [
+        "Oceniany wynik, nie tekst: kolumny dopasowane po nazwie, więc dodatkowa kolumna albo inna kolejność są w porządku, liczby porównywane z tolerancją, a NULL to nie pusty napis. Przy błędzie widać brakujące i nadmiarowe wiersze.",
+        "Trzy dialekty pod jednym przełącznikiem: PostgreSQL, SQLite i Oracle. Przeglądarka schematu i DDL pokazują typy wybranego silnika, więc kolumna jest VARCHAR2(100) w Oracle i varchar(100) w Postgresie.",
+        "16 lekcji, od SELECT po funkcje okna, zapytania rekurencyjne i klasyczny Oracle z ROWNUM i CONNECT BY. Każda to krótka teoria z przykładami do uruchomienia i edycji, potem ćwiczenia: luka do uzupełnienia, zapytanie z klocków, kliknij błąd, zgadnij, ile wierszy wróci.",
+        "Źle rozwiązane ćwiczenie wraca na koniec lekcji, a każde ułożone albo uzupełnione zapytanie wykonuje się i pokazuje wynik.",
+        "55 zadań na danych service desku: tickety, SLA, grupy wsparcia, eskalacje, hierarchia agentów. Większość da się rozwiązać na kilka sposobów i liczy się każdy, który zwraca właściwe wiersze.",
+        "UPDATE, DELETE i INSERT ćwiczone naprawdę: instrukcja wykonuje się w transakcji, tabela jest porównywana ze stanem po wzorcu, a potem wszystko jest cofane. Błędy kluczy obcych to prawdziwe ORA-02292.",
+        "Gra na wierzchu: jesteś dyżurnym, a przeciwnikami są incydenty. Poprawne zapytanie zadaje obrażenia, zły wynik kosztuje zdrowie, a poznane konstrukcje SQL są umiejętnościami, więc LEFT JOIN albo funkcja okna we właściwym miejscu bije mocniej.",
+        "Dział teorii pod rozmowę o pracę: 31 kart, na które odpowiadasz na głos, zanim odsłonisz trzydziestosekundową odpowiedź, to, co chce usłyszeć rekruter, i typową pułapkę, do tego quiz na 30 pytań. Słabe wracają pierwsze.",
+        "Polski i angielski w każdej lekcji, zadaniu i komunikacie, a sam zestaw danych w dwóch językach: te same liczby i daty, tytuły ticketów w twoim.",
+        "Aplikacja webowa i natywna mobilna na jednym koncie, z synchronizowanym postępem. Zapis, który się nie udał, czeka w kolejce i wychodzi, gdy wróci połączenie."
+      ]
+    },
+    "technical": {
+      "en": [
+        "An npm workspaces monorepo: a shared core package with the datasets, task bank, grading and type mapping, a Vite and React web app, an Expo mobile app and a Fastify API that also serves the built web app as one Docker image.",
+        "Postgres and SQLite run in the browser, PGlite and sql.js in a Web Worker with a timeout, so the web app checks queries without asking the server. The mobile app sends them to the API, which runs them in worker threads that are killed and replaced after five seconds.",
+        "Oracle is a real Oracle Database 23ai Free in its own container on my server, reachable only from the LAN. User queries run as a separate account with a resource profile, in a read-only transaction or one that is always rolled back, and outbound network packages are revoked.",
+        "The datasets are generated deterministically from a seed, so every engine holds the same rows. The tests run every reference solution and every lesson query on every engine and check that Postgres and SQLite agree; a separate run does the same against the real Oracle.",
+        "Most queries are written once and translated per dialect (LIMIT to FETCH FIRST, RECURSIVE dropped for Oracle). Where Oracle is naturally different, as with CONNECT BY, the task carries its own Oracle solution, and an answer written either way passes, because the result is what is graded.",
+        "The game recognises SQL constructs by parsing the query rather than by regex, and the server, not the client, counts experience.",
+        "Accounts with argon2, email verification and password reset through my own mail relay, an HttpOnly session cookie on the web and a token in the secure store on the phone. Consents are versioned, and data export and account deletion are in the settings.",
+        "The accent colour follows the dialect: steel blue for Postgres, blue for SQLite, brick red for Oracle, set before the first paint so the page does not flash."
+      ],
+      "pl": [
+        "Monorepo na npm workspaces: wspólny pakiet core z zestawami danych, bankiem zadań, ocenianiem i mapowaniem typów, aplikacja webowa na Vite i React, mobilna na Expo i API na Fastify, które serwuje też zbudowany web jako jeden obraz Dockera.",
+        "Postgres i SQLite działają w przeglądarce, PGlite i sql.js w Web Workerze z limitem czasu, więc web sprawdza zapytania bez pytania serwera. Aplikacja mobilna wysyła je do API, które wykonuje je w wątkach roboczych zabijanych i stawianych od nowa po pięciu sekundach.",
+        "Oracle to prawdziwy Oracle Database 23ai Free we własnym kontenerze na moim serwerze, dostępny tylko z sieci lokalnej. Zapytania użytkowników idą z osobnego konta z profilem zasobów, w transakcji tylko do odczytu albo zawsze cofanej, a pakiety sieciowe są odebrane.",
+        "Zestawy danych są generowane deterministycznie z seeda, więc każdy silnik ma te same wiersze. Testy wykonują każde rozwiązanie wzorcowe i każde zapytanie z lekcji na każdym silniku i sprawdzają, że Postgres i SQLite się zgadzają; osobny przebieg robi to samo na prawdziwym Oracle.",
+        "Większość zapytań jest pisana raz i tłumaczona na dialekt (LIMIT na FETCH FIRST, RECURSIVE usuwane dla Oracle). Tam, gdzie Oracle jest naturalnie inny, jak przy CONNECT BY, zadanie ma własne rozwiązanie dla Oracle, a odpowiedź napisana dowolnym sposobem przechodzi, bo oceniany jest wynik.",
+        "Gra rozpoznaje konstrukcje SQL, parsując zapytanie, a nie regexem, a doświadczenie liczy serwer, nie klient.",
+        "Konta z argon2, weryfikacja e-mail i reset hasła przez mój własny przekaźnik poczty, cookie sesji HttpOnly na webie i token w bezpiecznym magazynie na telefonie. Zgody są wersjonowane, a eksport danych i usunięcie konta są w ustawieniach.",
+        "Kolor akcentu idzie za dialektem: stalowy niebieski dla Postgresa, błękit dla SQLite, ceglasty dla Oracle, ustawiany przed pierwszym wyrenderowaniem, żeby strona nie mrugała."
+      ]
+    },
+    "tech": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Expo",
+      "React Native",
+      "Fastify",
+      "PGlite",
+      "SQLite",
+      "Oracle 23ai",
+      "CodeMirror",
+      "Docker"
+    ],
+    "links": [
+      {
+        "label": "sql.kkaszuba.eu",
+        "href": "https://sql.kkaszuba.eu/",
+        "kind": "site"
+      }
+    ]
+  },
+  {
     "slug": "itil-quiz",
     "title": "ITIL 5 Foundation Exam Trainer",
     "year": "2026",
