@@ -1022,6 +1022,90 @@
         "href": "https://sql.kkaszuba.eu/",
         "kind": "site"
       }
+    ],
+    "cover": "/images/sql-trainie/learn-oracle.webp",
+    "coverTall": {
+      "src": "/images/sql-trainie/full.webp",
+      "width": 2400,
+      "height": 3035
+    },
+    "gallerySections": [
+      {
+        "label": {
+          "en": "Learn",
+          "pl": "Nauka"
+        },
+        "images": [
+          "/images/sql-trainie/learn-oracle.webp",
+          "/images/sql-trainie/live-sqlite.webp",
+          "/images/sql-trainie/learn-postgres.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Tasks",
+          "pl": "Zadania"
+        },
+        "images": [
+          "/images/sql-trainie/tasks.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Game",
+          "pl": "Gra"
+        },
+        "images": [
+          "/images/sql-trainie/game.webp",
+          "/images/sql-trainie/typo.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Theory",
+          "pl": "Teoria"
+        },
+        "images": [
+          "/images/sql-trainie/theory.webp",
+          "/images/sql-trainie/theory-2.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Console",
+          "pl": "Konsola"
+        },
+        "images": [
+          "/images/sql-trainie/console-2.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Sandbox",
+          "pl": "Piaskownica"
+        },
+        "images": [
+          "/images/sql-trainie/sandbox.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "C cheat sheet",
+          "pl": "Ściąga z C"
+        },
+        "images": [
+          "/images/sql-trainie/reference.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Dark mode",
+          "pl": "Tryb ciemny"
+        },
+        "images": [
+          "/images/sql-trainie/learn.webp"
+        ]
+      }
     ]
   },
   {
