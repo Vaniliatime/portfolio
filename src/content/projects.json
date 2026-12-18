@@ -289,6 +289,17 @@
       },
       {
         "label": {
+          "en": "Monitoring",
+          "pl": "Monitoring"
+        },
+        "images": [
+          "/images/prox-hub/monitoring.webp",
+          "/images/prox-hub/monitoring-2.webp",
+          "/images/prox-hub/monitoring-3.webp"
+        ]
+      },
+      {
+        "label": {
           "en": "Databases",
           "pl": "Bazy danych"
         },
