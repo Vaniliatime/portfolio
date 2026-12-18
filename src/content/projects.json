@@ -1985,6 +1985,7 @@
   },
   {
     "slug": "home-lab",
+    "inHero": true,
     "title": "Home Server & Network",
     "year": "2026",
     "category": "hardware",

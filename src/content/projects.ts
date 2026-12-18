@@ -172,10 +172,8 @@ export const leadSlug = "amtracker";
  * costs a reader nothing to sit there and it is the only place the older work
  * gets seen at all.
  *
- * Applications and sites only, and only with a screenshot. The frame around
- * the slide is a browser with an address bar in it, which describes a web
- * application and says nothing true about a game, a business card or a rack of
- * hardware. Those live on the work page, in their own sections.
+ * Apps and sites are included by default. Individual projects such as the
+ * home lab can opt in with inHero.
  *
  * The lead comes first here and the hero keeps it there. The rest are shuffled
  * once per visit, so the second slide is a different project each time.

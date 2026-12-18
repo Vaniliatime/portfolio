@@ -101,8 +101,22 @@ export function makeRack() {
 
   // Corner rails, fasteners, feet and lift handles.
   const panel = grille(224, 179);
+  const rearPanel = grille(232, 179);
+  const seam = plastic("#796398");
+  function backing(x: number, z: number, width: number, depth: number) {
+    const strip = new T.Mesh(new T.BoxGeometry(width, 10, depth), seam);
+    strip.position.set(x, 190, z);
+    sides.add(strip);
+  }
+  backing(0, -122, 232, 2);
+  for (const y of [100, 280]) {
+    const rear = new T.Mesh(rearPanel, violet);
+    rear.position.set(0, y, -124);
+    sides.add(rear);
+  }
   for (const sign of [-1, 1]) {
     const x = 123 * sign;
+    backing(126 * sign, 0, 2, 224);
     for (const y of [100, 280]) {
       const mesh = new T.Mesh(panel, violet);
       mesh.rotation.y = sign * Math.PI / 2;
@@ -150,10 +164,20 @@ export function makeRack() {
       disc(rubber, x, y, 135.2, 2.4, 0.6, 6);
     }
   }
+  // Each pair of beveled edges meets over a recessed, opaque violet lip.
+  for (const y of [159, 198, 224, 309]) {
+    box(seam, 0, y, 125, 232, 9, 2);
+    box(seam, 0, y, 127.8, 231, 1.2, 3.8);
+  }
   face(310, 377);
-  label(rack.plate.en, 196, 41, 0, 343, 131.2, true);
   face(225, 308, [[0, 257, 120, 53, 3]]);
-  face(199, 223, Array.from({ length: 8 }, (_, i) => [(i - 3.5) * 16, 211, 13, 13, 1]));
+  label(rack.plate.en, 196, 41, 0, 343, 131.2, true);
+  const entryX = (i: number) => -55.5 + 15 * i;
+  face(199, 223, Array.from({ length: 8 }, (_, i) => [entryX(i), 211, 13, 13, 1]));
+  // Recessed cable comb screens the rear wiring through the unused openings.
+  const comb = rectangle(0, 211, 124, 19, 2);
+  for (let i = 0; i < 3; i++) comb.holes.push(rectangle(entryX(i), 211, 6, 6, 2.9));
+  part(extrude(comb, 2, 0), rubber, 0, 0, 123);
   face(160, 197, [[0, 179, 146, 25, 1]]);
   face(13, 158, [[-7, 88, 146, 120, 6], [84, 119, 13, 42, 2],
     [84, 64, 10, 15, 2], [84, 44, 13, 12, 2]]);
@@ -196,15 +220,13 @@ export function makeRack() {
     box(rubber, x, 179, 126, 13, 10, 1);
     for (let j = -3; j <= 3; j++) box(steel, x + j, 175, 127, 0.45, 1.4, 1);
     if (i >= 3) continue;
-    const jacket = i === 2 ? white : black;
-    box(jacket, x, 179, 134, 11, 9, 16, 1);
-    for (let k = 0; k < 4; k++) disc(jacket, x, 179, 143 + 2 * k, 4.5, 1);
+    box(white, x, 179, 134, 11, 9, 16, 1);
+    for (let k = 0; k < 4; k++) disc(white, x, 179, 143 + 2 * k, 4.5, 1);
     box(green, x - 5, 184, 127, 2, 1, 1);
-    const entry = -56 + i * 16;
-    const bend = i === 2 ? 11 : -20;
-    cable(jacket, 2.7, [x,179,140], [x,177,154], [x + bend / 2, i === 1 ? 145 : 160,173],
-      [entry + bend,171,184 + i * 5], [entry,208,156], [entry,211,119],
-      [entry,211,9], [i === 1 ? -33 : entry,207,-58]);
+    const entry = entryX(i);
+    cable(white, 2.5, [x,179,141], [x,179,153], [x - 1,183,164],
+      [x - 3.75,195,169], [entry + 1,207,164], [entry,211,153],
+      [entry,211,133], [entry,211,115], [entry,211,20], [entry,211,-10]);
   }
 
   // Mini PC with the diagonal light strip, USB, audio and cooling vents.
@@ -224,9 +246,23 @@ export function makeRack() {
   box(violet, -87, 220, -36, 57, 6, 141, 2);
   box(black, -87, 239, -39, 43, 33, 121, 3);
   disc(green, -87, 245, -100, 1.7);
-  cable(rubber, 3, [-87,234,-97], [-85,217,-132], [-100,155,-130], [-101,71,-120], [-67,60,-99]);
-  cable(black, 2.5, [-56,207,-58], [-47,202,-108], [13,173,-123], [19,60,-120], [19,58,-96]);
-  cable(black, 2.5, [-33,207,-58], [14,220,-79], [42,249,-61], [42,249,-28]);
+  // Stay in the gap between the NAS fan guards (Z -105) and rear grille (Z -122.5).
+  cable(rubber, 2.7, [-96,234,-99.5], [-96,234,-106], [-96,227,-114],
+    [-96,213,-114], [-96,90,-114], [-96,72,-114], [-94,64,-111], [-94,64,-100]);
+  cable(white, 2.5, [entryX(0),211,-10], [entryX(0),211,-76], [-59,211,-101],
+    [-72,206,-114], [-83,200,-114], [-87,186,-114], [-87,86,-114],
+    [-87,72,-114], [-83,64,-111], [-83,64,-100]);
+  for (const y of [178, 107]) box(violet, -91.5, y, -114, 17, 5, 8, 1.5);
+  box(white, -83, 64, -103, 10, 9, 7, 1);
+  disc(rubber, -94, 64, -103, 4, 6);
+
+  // Rear I/O sits beyond the edge of the mini PC shelf.
+  cable(white, 2.5, [entryX(1),211,-10], [entryX(1),211,-43], [entryX(1),218,-56],
+    [entryX(1),235,-56], [entryX(1),247,-49], [entryX(1),247,-36]);
+  cable(white, 2.5, [entryX(2),211,-10], [entryX(2),211,-66],
+    [-22,211,-83], [-11,217,-91], [-9,233,-91], [-9,310,-91]);
+  for (const x of [entryX(1), 0]) box(white, x, 247, -36, 11, 9, 10, 1);
+  disc(rubber, 33, 247, -36, 4, 10);
 
   // Rounded vertical Dynalink enclosure and open-backed cradle.
   box(violet, 0, 385, 87, 92, 20, 3, 1);
@@ -244,10 +280,14 @@ export function makeRack() {
   for (const [i, mat] of [white, white, black].entries()) {
     const y = 401 + i * 23;
     box(mat, 0, y, -63, 12, 10, 20, 2);
-    cable(mat, 2.5, [0,y,-71], [0,y,-92 - 10 * i], [i * 9 - 9,y - 14,-110 - i * 10],
-      [i * 9 - 9,383,-91], [i * 9 - 9,346,-91], [i * 25 - 25,300,-77],
-      i === 0 ? [-24,207,-58] : [i * 27 - 54,253,-30]);
+    const x = (i - 1) * 9;
+    cable(mat, 2.5, [0,y,-72], [x * 0.6,y,-81], [x,y - 5,-89],
+      [x,y - 13,-91], [x,383,-91], [x,363,-91], [x,310,-91]);
   }
+  for (const y of [352, 319]) box(violet, 0, y, -91, 26, 5, 8, 1.5);
+  cable(white, 2.5, [0,310,-91], [0,271,-91], [0,253,-85], [0,247,-67], [0,247,-36]);
+  cable(black, 2.5, [9,310,-91], [11,296,-91], [31,276,-91],
+    [33,254,-85], [33,247,-67], [33,247,-36]);
 
   for (const [material, geometries] of batches) {
     body.add(new T.Mesh(mergeGeometries(geometries), material));

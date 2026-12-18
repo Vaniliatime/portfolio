@@ -2,7 +2,7 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { makeRack } from "./model";
 
-export function mountRack(canvas: HTMLCanvasElement) {
+export function mountRack(canvas: HTMLCanvasElement, preview = false) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new T.Scene();
@@ -13,7 +13,8 @@ export function mountRack(canvas: HTMLCanvasElement) {
   key.position.set(440, 930, 650);
   key.target.position.y = 235;
   Object.assign(key.shadow.camera, { left: -370, right: 370, top: 370, bottom: -370, far: 1800 });
-  key.shadow.mapSize.set(2048, 2048);
+  const resolution = preview ? 1024 : 2048;
+  key.shadow.mapSize.set(resolution, resolution);
   key.shadow.normalBias = 0.65;
   key.castShadow = true;
   renderer.shadowMap.enabled = true;
@@ -28,7 +29,7 @@ export function mountRack(canvas: HTMLCanvasElement) {
   rim.position.set(-4, 4, -5);
   scene.add(key, key.target, rim, new T.HemisphereLight(0xfffaff, 0xb9accd, 1.75));
 
-  const controls = new OrbitControls(camera, canvas);
+  const controls = new OrbitControls(camera, preview ? null : canvas);
   controls.target.set(0, 269, 0);
   camera.position.set(775, 718, 1430);
   controls.enableZoom = false;
@@ -73,7 +74,7 @@ export function mountRack(canvas: HTMLCanvasElement) {
     },
     dispose() {
       observer.disconnect();
-      controls.dispose();
+      if (!preview) controls.dispose();
       body.traverse(child => {
         if (child instanceof T.Mesh) {
           child.geometry.dispose();

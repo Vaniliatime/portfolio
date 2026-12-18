@@ -11,6 +11,7 @@ import { ui } from "@/content/site";
 import { BrowserFrame } from "./BrowserFrame";
 import { FrameScroll, scrollPlan } from "./FrameScroll";
 import { FloatingChips } from "./FloatingChips";
+import { RackPreview } from "./rack/RackPreview";
 import { cn } from "@/lib/utils";
 
 /** Beat between a page finishing its scroll and the next project arriving. */
@@ -119,7 +120,9 @@ export function HeroShowcase({ projects, lang, index, onSelect }: HeroShowcasePr
                   >
                     {/* A full-page capture gets scrolled through for as long as
                         the slide is up. Anything else is a still cover. */}
-                    {project.coverTall ? (
+                    {project.slug === "home-lab" && project.cover ? (
+                      <RackPreview cover={project.cover} alt={project.title} animate />
+                    ) : project.coverTall ? (
                       <FrameScroll
                         cover={project.coverTall}
                         alt={project.title}
@@ -221,7 +224,7 @@ export function HeroShowcase({ projects, lang, index, onSelect }: HeroShowcasePr
        * megabyte: mounting one cold meant the incoming frame faded up empty and
        * the picture appeared afterwards, which is what read as a hard cut.
        */}
-      {upcomingSrc && (
+      {upcomingSrc && upcoming.slug !== "home-lab" && (
         <div aria-hidden className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={upcomingSrc} alt="" />
