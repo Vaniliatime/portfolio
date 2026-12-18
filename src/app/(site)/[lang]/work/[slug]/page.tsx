@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { localePath, locales, t, toLocale } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/seo";
-import { galleryOf, getProject, projects } from "@/content/projects";
+import { galleryOf, getProject, projects, rackFallback } from "@/content/projects";
 import { ui } from "@/content/site";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { RackViewer } from "@/components/rack/RackViewer";
@@ -73,8 +73,8 @@ export default async function ProjectPage({
 
         <div className="shell py-14 md:py-20">
           <Reveal>
-            {slug === "home-lab" ? (
-              <RackViewer lang={lang} cover={project.cover!} />
+            {project.coverModel === "vanilia-rack" ? (
+              <RackViewer lang={lang} cover={rackFallback(project)} />
             ) : (
               <ProjectShowcase project={project} lang={lang} />
             )}

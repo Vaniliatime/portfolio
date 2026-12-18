@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import type { Project } from "@/content/projects";
+import { rackFallback, type Project } from "@/content/projects";
 import { RackPreview } from "./rack/RackPreview";
 
 /** Deterministic hue per slug, so a project keeps the same placeholder tint. */
@@ -33,8 +33,8 @@ interface ProjectCoverProps {
  * has been added yet.
  */
 export function ProjectCover({ project, className, priority, sizes }: ProjectCoverProps) {
-  if (project.slug === "home-lab" && project.cover) {
-    return <RackPreview cover={project.cover} alt={project.title} className={className} />;
+  if (project.coverModel === "vanilia-rack") {
+    return <RackPreview cover={rackFallback(project)} alt={project.title} className={className} />;
   }
   if (project.cover) {
     return (

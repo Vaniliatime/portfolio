@@ -1986,6 +1986,7 @@
   {
     "slug": "home-lab",
     "inHero": true,
+    "coverModel": "vanilia-rack",
     "title": "Home Server & Network",
     "year": "2026",
     "category": "hardware",

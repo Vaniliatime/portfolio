@@ -59,6 +59,8 @@ export interface Project {
   results?: Localized<string[]>;
   tech: string[];
   links: ProjectLink[];
+  /** Rendered separately from uploaded screenshots. The cover image is its fallback. */
+  coverModel?: "vanilia-rack";
   cover?: string;
   /**
    * Full-page capture, scrolled through inside the hero's browser frame. The
@@ -180,7 +182,12 @@ export const leadSlug = "amtracker";
  */
 const showcaseCategories: Category[] = ["app", "site"];
 
-const inShowcase = (p: Project) => Boolean(p.cover) && (p.inHero ?? showcaseCategories.includes(p.category));
+export function rackFallback(project: Project) {
+  return project.cover ?? galleryOf(project)[0] ?? "/images/home-lab/homelab.webp";
+}
+
+const inShowcase = (p: Project) =>
+  Boolean(p.cover || p.coverModel) && (p.inHero ?? showcaseCategories.includes(p.category));
 
 export const showcaseProjects = [
   ...projects.filter((p) => p.slug === leadSlug && inShowcase(p)),

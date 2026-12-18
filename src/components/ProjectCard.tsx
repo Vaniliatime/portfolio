@@ -74,7 +74,7 @@ export function ProjectCard({ project, lang, size = "md", priority, index = 0 }:
               large ? "aspect-[16/10]" : "aspect-[4/3]",
             )}
           >
-            {frames.length > 1 ? (
+            {!project.coverModel && frames.length > 1 ? (
               <CardSlideshow
                 images={frames}
                 alt={project.title}

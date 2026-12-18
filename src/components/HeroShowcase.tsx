@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { localePath, t, type Locale } from "@/lib/i18n";
-import { statusLabels, type Project } from "@/content/projects";
+import { rackFallback, statusLabels, type Project } from "@/content/projects";
 import { ui } from "@/content/site";
 import { BrowserFrame } from "./BrowserFrame";
 import { FrameScroll, scrollPlan } from "./FrameScroll";
@@ -46,7 +46,7 @@ export function HeroShowcase({ projects, lang, index, onSelect }: HeroShowcasePr
    * beat at the foot of it. Pages differ wildly in length, and one interval for
    * all of them left the short ones waiting at the bottom with nothing to do.
    */
-  const plan = scrollPlan(projects[index]?.coverTall, FRAME_RATIO);
+  const plan = scrollPlan(projects[index]?.coverModel ? undefined : projects[index]?.coverTall, FRAME_RATIO);
 
   // Stops advancing once scrolled past, so nobody comes back to the hero and
   // finds it on a slide they never saw change.
@@ -120,8 +120,8 @@ export function HeroShowcase({ projects, lang, index, onSelect }: HeroShowcasePr
                   >
                     {/* A full-page capture gets scrolled through for as long as
                         the slide is up. Anything else is a still cover. */}
-                    {project.slug === "home-lab" && project.cover ? (
-                      <RackPreview cover={project.cover} alt={project.title} animate />
+                    {project.coverModel === "vanilia-rack" ? (
+                      <RackPreview cover={rackFallback(project)} alt={project.title} animate />
                     ) : project.coverTall ? (
                       <FrameScroll
                         cover={project.coverTall}
@@ -224,7 +224,7 @@ export function HeroShowcase({ projects, lang, index, onSelect }: HeroShowcasePr
        * megabyte: mounting one cold meant the incoming frame faded up empty and
        * the picture appeared afterwards, which is what read as a hard cut.
        */}
-      {upcomingSrc && upcoming.slug !== "home-lab" && (
+      {upcomingSrc && !upcoming.coverModel && (
         <div aria-hidden className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={upcomingSrc} alt="" />
