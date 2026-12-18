@@ -7,6 +7,7 @@ import { alternatesFor } from "@/lib/seo";
 import { galleryOf, getProject, projects } from "@/content/projects";
 import { ui } from "@/content/site";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { RackViewer } from "@/components/rack/RackViewer";
 import { ProjectBrief } from "@/components/ProjectBrief";
 import { ProjectHeading } from "@/components/ProjectHeading";
 import { Gallery } from "@/components/Gallery";
@@ -72,7 +73,11 @@ export default async function ProjectPage({
 
         <div className="shell py-14 md:py-20">
           <Reveal>
-            <ProjectShowcase project={project} lang={lang} />
+            {slug === "home-lab" ? (
+              <RackViewer lang={lang} cover={project.cover!} />
+            ) : (
+              <ProjectShowcase project={project} lang={lang} />
+            )}
           </Reveal>
 
           <div className="mt-16">
