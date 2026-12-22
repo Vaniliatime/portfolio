@@ -42,7 +42,7 @@ export function ProjectCard({ project, lang, size = "md", priority, index = 0 }:
   // Cover first, then whatever the gallery adds, so the card opens on the
   // shot the project leads with.
   const shots = galleryOf(project);
-  const frames = shots.length ? shots : project.cover ? [project.cover] : [];
+  const frames = project.cover ? [project.cover, ...shots.filter((src) => src !== project.cover)] : shots;
 
   /*
    * Card heights match without anything stretching: the thumbnail has a fixed
