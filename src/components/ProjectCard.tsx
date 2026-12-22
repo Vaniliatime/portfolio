@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Layers } from "lucide-react";
 import { localePath, t, type Locale } from "@/lib/i18n";
-import { categories, galleryOf, statusLabels, type Project } from "@/content/projects";
+import { categories, galleryOf, statusLabels, tagsOf, type Project } from "@/content/projects";
 import { ui } from "@/content/site";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
@@ -31,6 +31,7 @@ interface ProjectCardProps {
 export function ProjectCard({ project, lang, size = "md", priority, index = 0 }: ProjectCardProps) {
   const href = localePath(lang, `work/${project.slug}`);
   const category = categories.find((c) => c.id === project.category);
+  const tags = tagsOf(project);
   const large = size === "lg";
   const status = statusStyles[project.status];
   // Somewhere public to send people, if the project has one at all.
@@ -145,9 +146,23 @@ export function ProjectCard({ project, lang, size = "md", priority, index = 0 }:
                * read as more of the eyebrow, and the greens and ambers next to
                * it already mean something about the state of the project.
                */}
-              {project.client && (
-                <span className="ml-auto shrink-0 rounded-full border border-sky-500/40 bg-sky-500/10 px-2 py-0.5 text-[0.65rem] tracking-[0.1em] text-sky-700 dark:text-sky-300">
-                  {t(ui.clientWork, lang)}
+              {/* Tags in rose: the one colour not already saying something on
+                  the card. */}
+              {(project.client || tags.length > 0) && (
+                <span className="ml-auto flex shrink-0 gap-1">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag.id}
+                      className="rounded-full border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 text-[0.65rem] tracking-[0.1em] text-rose-700 dark:text-rose-300"
+                    >
+                      {t(tag.label, lang)}
+                    </span>
+                  ))}
+                  {project.client && (
+                    <span className="rounded-full border border-sky-500/40 bg-sky-500/10 px-2 py-0.5 text-[0.65rem] tracking-[0.1em] text-sky-700 dark:text-sky-300">
+                      {t(ui.clientWork, lang)}
+                    </span>
+                  )}
                 </span>
               )}
             </span>

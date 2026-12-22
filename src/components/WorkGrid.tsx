@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { t, type Locale } from "@/lib/i18n";
-import { groupOf, projectGroups, projects } from "@/content/projects";
+import { groupOf, projectGroups, projectTags, projects, type Project, type ProjectTag } from "@/content/projects";
 import { ui } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { ProjectCard } from "./ProjectCard";
@@ -41,11 +41,24 @@ export function WorkGrid({ lang }: { lang: Locale }) {
    */
   const clientCount = projects.filter((p) => p.client).length;
 
+  /*
+   * Tags are the same kind of cut. A chip for a single card would be a link
+   * with extra steps, so a tag gets one only once two projects carry it.
+   */
+  const tagChips = projectTags
+    .map((tag) => ({ tag, count: projects.filter((p) => p.tags?.includes(tag.id)).length }))
+    .filter(({ count }) => count >= 2);
+
   const groups = useMemo(() => {
-    if (active === "client") {
-      return available
-        .map((group) => ({ ...group, items: group.items.filter((p) => p.client) }))
+    const cut = (keep: (p: Project) => boolean) =>
+      available
+        .map((group) => ({ ...group, items: group.items.filter(keep) }))
         .filter((group) => group.items.length > 0);
+
+    if (active === "client") return cut((p) => Boolean(p.client));
+    if (active.startsWith("tag:")) {
+      const id = active.slice(4) as ProjectTag;
+      return cut((p) => Boolean(p.tags?.includes(id)));
     }
 
     return available.filter((group) => active === "all" || group.id === active);
@@ -58,6 +71,7 @@ export function WorkGrid({ lang }: { lang: Locale }) {
       label: t(group.label, lang),
       count: group.items.length,
     })),
+    ...tagChips.map(({ tag, count }) => ({ id: `tag:${tag.id}`, label: t(tag.plural, lang), count })),
     { id: "client", label: t(ui.clientWork, lang), count: clientCount },
   ];
 
@@ -100,6 +114,9 @@ export function WorkGrid({ lang }: { lang: Locale }) {
                     blue on the page. */}
                 {chip.id === "client" && (
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                )}
+                {chip.id.startsWith("tag:") && (
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-rose-400" />
                 )}
                 {chip.label}
                 <span

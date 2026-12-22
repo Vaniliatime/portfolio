@@ -32,6 +32,11 @@ export interface Project {
    * "Client work" at once instead of having to choose.
    */
   client?: boolean;
+  /**
+   * Kinds of thing that cut across categories, like client: an invitation is
+   * an application by what it is built from, and a series by what it is for.
+   */
+  tags?: ProjectTag[];
   status: ProjectStatus;
   /** Featured projects lead the home page. */
   featured?: boolean;
@@ -138,6 +143,23 @@ export const categories: { id: Category; label: Localized }[] = [
   { id: "design", label: { en: "Graphics", pl: "Grafika" } },
   { id: "hardware", label: { en: "Hardware & network", pl: "Sprzęt i sieć" } },
 ];
+
+export type ProjectTag = "invitation";
+
+/**
+ * Tags in the order their chips follow the groups on the work page. label is
+ * what a card says about itself, plural what the filter calls the set.
+ */
+export const projectTags: { id: ProjectTag; label: Localized; plural: Localized }[] = [
+  {
+    id: "invitation",
+    label: { en: "Invitation", pl: "Zaproszenie" },
+    plural: { en: "Invitations", pl: "Zaproszenia" },
+  },
+];
+
+/** A project's tags as the registry knows them, so a stray string in the JSON shows nothing. */
+export const tagsOf = (project: Project) => projectTags.filter((tag) => project.tags?.includes(tag.id));
 
 /*
  * "Archived" belongs to software that has been retired. A printed business card

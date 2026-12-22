@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Calendar, ExternalLink, Github, UserRound } from "lucide-react";
 import { localePath, t, type Locale } from "@/lib/i18n";
-import { categories, statusLabels, type Project, type ProjectLink } from "@/content/projects";
+import { categories, statusLabels, tagsOf, type Project, type ProjectLink } from "@/content/projects";
 import { ui } from "@/content/site";
 import { AppleIcon, GooglePlayIcon } from "./icons/Stores";
 import { SectionEyebrow } from "./Section";
@@ -39,6 +39,7 @@ interface ProjectHeadingProps {
  */
 export function ProjectHeading({ project, lang, compact }: ProjectHeadingProps) {
   const category = categories.find((c) => c.id === project.category);
+  const tags = tagsOf(project);
   // The case study leads the page; in the hero the page already has its h1.
   const Title = compact ? "h2" : "h1";
   const status = statusTints[project.status];
@@ -48,9 +49,21 @@ export function ProjectHeading({ project, lang, compact }: ProjectHeadingProps) 
       <div>
         <div className="flex flex-wrap items-center gap-3">
           {category && <SectionEyebrow>{t(category.label, lang)}</SectionEyebrow>}
-          {project.client && (
-            <span className="ml-auto shrink-0 rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-sky-700 dark:text-sky-300">
-              {t(ui.clientWork, lang)}
+          {(project.client || tags.length > 0) && (
+            <span className="ml-auto flex shrink-0 gap-2">
+              {tags.map((tag) => (
+                <span
+                  key={tag.id}
+                  className="rounded-full border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-rose-700 dark:text-rose-300"
+                >
+                  {t(tag.label, lang)}
+                </span>
+              ))}
+              {project.client && (
+                <span className="rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-sky-700 dark:text-sky-300">
+                  {t(ui.clientWork, lang)}
+                </span>
+              )}
             </span>
           )}
         </div>

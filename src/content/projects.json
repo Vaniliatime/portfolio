@@ -1236,6 +1236,9 @@
     "title": "Interactive Wedding Invitation",
     "year": "2026",
     "category": "app",
+    "tags": [
+      "invitation"
+    ],
     "status": "live",
     "featured": true,
     "tagline": {
@@ -1363,6 +1366,9 @@
     "title": "Daytona 60",
     "year": "2026",
     "category": "app",
+    "tags": [
+      "invitation"
+    ],
     "status": "live",
     "tagline": {
       "en": "An interactive birthday voucher: open the envelope, earn the second gift on a race track, pick the date.",
