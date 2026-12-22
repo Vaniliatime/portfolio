@@ -1359,6 +1359,83 @@
     "galleryAspect": "wide"
   },
   {
+    "slug": "daytona60",
+    "title": "Daytona 60",
+    "year": "2026",
+    "category": "app",
+    "status": "live",
+    "tagline": {
+      "en": "An interactive birthday voucher: open the envelope, earn the second gift on a race track, pick the date.",
+      "pl": "Interaktywny voucher urodzinowy: otwierasz kopertę, zdobywasz drugi prezent na torze i wybierasz termin."
+    },
+    "summary": {
+      "en": "A 60th-birthday present for my dad: a solo drive in a NASCAR car at Daytona. A voucher on paper would only say that, and he would still have to pick a date with us over the phone. So the voucher is a page: an envelope to break open, fireworks, a race track to drive, and at the end a calendar with the real Daytona dates, where he picks his day and the flights himself. His answer lands in my inbox. The demo is the same page with the personal details taken out and nothing sent.",
+      "pl": "Prezent na 60. urodziny taty: samodzielna jazda samochodem NASCAR na Daytonie. Voucher na papierze powiedziałby tylko tyle, a termin i tak trzeba by ustalać przez telefon. Dlatego voucher jest stroną: koperta do rozpieczętowania, fajerwerki, tor do przejechania, a na końcu kalendarz z prawdziwymi terminami Daytony, w którym tata sam wybiera dzień i loty. Jego odpowiedź ląduje u mnie w skrzynce. Demo to ta sama strona bez danych osobistych i bez wysyłki."
+    },
+    "role": {
+      "en": "Solo: idea, design, animation, front end, back end, hosting.",
+      "pl": "Solo: pomysł, projekt, animacje, front end, back end, hosting."
+    },
+    "highlights": {
+      "en": [
+        "An envelope with a wax seal: click it, a start-light countdown runs, the flags wave on green and the page opens on fireworks.",
+        "A stock car with the number 60 drives across the title screen, and its engine follows it: louder at the centre, panned left to right, with a Doppler drop as it passes.",
+        "A lap game on an oval: hold the pedal, ease off before the turns or spin. Thirty laps unlock the hint about a second gift; after three spins it asks if you give up.",
+        "A voucher with what is included, what to bring and how the day goes, so nobody has to look it up.",
+        "A calendar of the actual Daytona event dates, a month at a time, with the NASCAR race weeks marked, a first choice and a backup, then outbound and return flights picked around the drive day.",
+        "Polish and English, a mute button, and a layout that works on a phone, including the game.",
+        "The real invitation sits behind a private link; the public demo shows the same thing to anyone and sends nothing."
+      ],
+      "pl": [
+        "Koperta z lakową pieczęcią: klik, odliczanie świateł startowych, machnięcie flagą na zielonym i strona otwiera się fajerwerkami.",
+        "Przez ekran tytułowy przejeżdża stock car z numerem 60, a dźwięk silnika jedzie razem z nim: najgłośniej na środku, z panoramą od lewej do prawej i spadkiem tonu jak przy przejeździe.",
+        "Gra na owalu: trzymasz pedał, przed łukiem odpuszczasz albo wypadasz. Trzydzieści okrążeń odblokowuje wskazówkę o drugim prezencie, a po trzech obrotach strona pyta, czy się poddajesz.",
+        "Voucher z tym, co jest w pakiecie, co zabrać i jak wygląda dzień, żeby nie trzeba było niczego szukać.",
+        "Kalendarz prawdziwych terminów Daytony, miesiąc po miesiącu, z zaznaczonymi tygodniami wyścigów NASCAR, wybór najlepszego i zapasowego dnia, a potem wylot i powrót dobierane wokół dnia jazdy.",
+        "Polski i angielski, przycisk wyciszenia i układ, który działa na telefonie, łącznie z grą.",
+        "Prawdziwe zaproszenie jest pod prywatnym linkiem, a publiczne demo pokazuje to samo każdemu i niczego nie wysyła."
+      ]
+    },
+    "technical": {
+      "en": [
+        "Next.js 16 on the App Router, React 19, TypeScript and Tailwind CSS 4, in a standalone Docker build behind Traefik and a Cloudflare Tunnel on my own Proxmox server.",
+        "No animation library: fireworks and confetti are a small canvas engine of my own (peony, ring, willow, crackle and palm bursts, additive blending), the envelope, flags and car are hand-drawn SVG, the rest is CSS keyframes.",
+        "The engine sound is synthesised with the Web Audio API and driven frame by frame from the car's position on screen, so it stays in sync on any width instead of being timed to the animation.",
+        "The game runs its own physics in requestAnimationFrame: speed, a grip limit in the turns, spins, and a track that reshapes for a narrow screen.",
+        "One server-side check decides which version you get: the token in Dad's link is compared in constant time against an environment variable, and without it the page renders as the demo and the API refuses to save.",
+        "An answer is appended to a JSON Lines file on a backed-up volume first and mailed second, through my own mail relay, so a mail outage cannot lose it.",
+        "The dates are the operator's real event calendar for 2027, with the Daytona 500 and Coke Zero Sugar 400 weeks flagged, and nothing before the family is back from holiday."
+      ],
+      "pl": [
+        "Next.js 16 na App Routerze, React 19, TypeScript i Tailwind CSS 4, samodzielny build w Dockerze za Traefikiem i Cloudflare Tunnel na moim serwerze z Proxmoxem.",
+        "Bez biblioteki do animacji: fajerwerki i konfetti to mój własny mały silnik na canvasie (wybuchy peony, ring, willow, crackle i palm, mieszanie addytywne), koperta, flagi i auto to ręcznie rysowane SVG, reszta to klatki kluczowe CSS.",
+        "Dźwięk silnika jest syntezowany przez Web Audio API i sterowany co klatkę pozycją auta na ekranie, więc zgadza się z obrazem przy każdej szerokości, zamiast być zgrany z czasem animacji.",
+        "Gra liczy własną fizykę w requestAnimationFrame: prędkość, limit przyczepności w łukach, obroty i tor, który zmienia kształt na wąskim ekranie.",
+        "O tym, którą wersję widzisz, decyduje jedno sprawdzenie po stronie serwera: token z linku taty jest porównywany w stałym czasie ze zmienną środowiskową, a bez niego strona renderuje się jako demo i API odmawia zapisu.",
+        "Odpowiedź najpierw trafia do pliku JSON Lines na wolumenie z kopią zapasową, a dopiero potem idzie mailem przez mój własny relay, więc awaria poczty jej nie zgubi.",
+        "Terminy to prawdziwy kalendarz organizatora na 2027 rok, z zaznaczonymi tygodniami Daytona 500 i Coke Zero Sugar 400 i bez niczego przed powrotem rodziców z urlopu."
+      ]
+    },
+    "tech": [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Canvas 2D",
+      "Web Audio API",
+      "SVG",
+      "Docker"
+    ],
+    "links": [
+      {
+        "label": "daytona60.kkaszuba.eu",
+        "href": "https://daytona60.kkaszuba.eu/",
+        "kind": "site"
+      }
+    ],
+    "galleryAspect": "wide"
+  },
+  {
     "slug": "ksztalcenie-sluchu",
     "title": "Kształcenie Słuchu eBook Store",
     "year": "2026",
