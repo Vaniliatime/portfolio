@@ -1433,7 +1433,39 @@
         "kind": "site"
       }
     ],
-    "galleryAspect": "wide"
+    "galleryAspect": "wide",
+    "coverTall": {
+      "src": "/images/daytona60/full.webp",
+      "width": 2400,
+      "height": 7070
+    },
+    "cover": "/images/daytona60/invitation.webp",
+    "gallerySections": [
+      {
+        "label": {
+          "en": "Invitation",
+          "pl": "Zaproszenie"
+        },
+        "images": [
+          "/images/daytona60/invitation.webp",
+          "/images/daytona60/invitation2.webp",
+          "/images/daytona60/invitation3.webp"
+        ]
+      },
+      {
+        "label": {
+          "en": "Home",
+          "pl": "Strona główna"
+        },
+        "images": [
+          "/images/daytona60/hero.webp",
+          "/images/daytona60/hero2.webp",
+          "/images/daytona60/hero3.webp",
+          "/images/daytona60/hero4.webp",
+          "/images/daytona60/hero5.webp"
+        ]
+      }
+    ]
   },
   {
     "slug": "ksztalcenie-sluchu",
