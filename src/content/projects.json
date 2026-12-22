@@ -1363,13 +1363,14 @@
   },
   {
     "slug": "daytona60",
-    "title": "Daytona 60",
+    "title": "Interactive Birthday Invitation - Daytona 60",
     "year": "2026",
     "category": "app",
     "tags": [
       "invitation"
     ],
     "status": "live",
+    "featured": true,
     "tagline": {
       "en": "An interactive birthday voucher: open the envelope, earn the second gift on a race track, pick the date.",
       "pl": "Interaktywny voucher urodzinowy: otwierasz kopertę, zdobywasz drugi prezent na torze i wybierasz termin."
